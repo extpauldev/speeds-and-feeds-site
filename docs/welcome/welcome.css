@@ -1,0 +1,68 @@
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172a3d;
+  background: #f7fafb;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: inherit;
+  min-width: 280px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, #eaf5f3 0%, transparent 58%);
+}
+.welcome { max-width: 1296px; margin: 0 auto; padding: 48px 40px 32px; }
+.intro { text-align: center; margin-bottom: 48px; }
+.app-mark { position: relative; width: 64px; height: 64px; margin: 0 auto 22px; }
+.app-mark > img { display: block; border-radius: 15px; }
+.installed-check {
+  position: absolute; right: -9px; bottom: -5px;
+  display: grid; place-items: center; width: 28px; height: 28px;
+  color: #fff; background: #14877d; border: 3px solid #f1f8f6; border-radius: 50%;
+}
+.installed-check svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 0; font-size: clamp(29px, 3.2vw, 43px); font-weight: 650; letter-spacing: -.055em; line-height: 1.18; }
+h1 span { display: block; color: #14877d; }
+.steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
+/* Keep the installation heading visible while Chrome supplies the toolbar state. */
+html:not([data-pin]) .steps { visibility: hidden; }
+.step { min-width: 0; }
+h2 { display: flex; align-items: center; gap: 11px; min-height: 48px; margin: 0 0 14px; font-size: clamp(16px, 1.4vw, 19px); font-weight: 550; text-wrap: balance; line-height: 1.45; letter-spacing: -.025em; }
+.step-number { flex: 0 0 27px; display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #c8dedb; border-radius: 50%; color: #14796f; background: #edf6f4; font-size: 13px; font-weight: 600; }
+.unknown-copy { display: none; }
+html[data-pin="unknown"] .known-copy { display: none; }
+html[data-pin="unknown"] .unknown-copy { display: inline; }
+.screenshot { overflow: hidden; background: #fff; border: 1px solid #dfe5eb; border-radius: 12px; box-shadow: 0 5px 12px #172a3d05, 0 18px 48px -20px #172a3d24; }
+.screenshot > svg { display: block; width: 100%; height: auto; }
+.annotation { fill: none; stroke: #e33f43; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.annotation .arrow-line { stroke-width: 14; }
+.annotation .arrow-head { fill: #e33f43; stroke-width: 3; }
+html[data-pin="pinned"] #pin-step { display: none; }
+html[data-pin="pinned"] .steps { display: block; max-width: 760px; margin: 0 auto; }
+html[data-pin="pinned"] #open-step h2 { justify-content: center; min-height: auto; }
+html[data-pin="pinned"] .step-number { display: none; }
+html[data-pin="pinned"] .intro { margin-bottom: 30px; }
+@media (min-width: 761px) and (max-height: 780px) {
+  .welcome { padding-top: 30px; }
+  .intro { margin-bottom: 30px; }
+  .app-mark { margin-bottom: 16px; }
+  html[data-pin="pinned"] .steps { max-width: 630px; }
+}
+@media (max-width: 760px) {
+  .welcome { max-width: 620px; padding: 34px 22px 40px; }
+  .intro { margin-bottom: 34px; }
+  h1 { font-size: clamp(27px, 6vw, 37px); letter-spacing: -.045em; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  h2 { min-height: 0; font-size: 15px; margin-bottom: 14px; }
+  .screenshot { border-radius: 9px; }
+}

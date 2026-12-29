@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speeds and Feeds Calculator — Installed</title>
+  <link rel="stylesheet" href="welcome.css">
+  <script defer src="welcome.js"></script>
+</head>
+<body>
+  <main class="welcome">
+    <header class="intro">
+      <div class="app-mark">
+        <img src="../icons/128.png" width="64" height="64" alt="">
+        <span class="installed-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10 3.2 3.2L15 6.5"/></svg></span>
+      </div>
+      <h1>Speeds &amp; Feeds Calculator <span>installed</span></h1>
+    </header>
+
+    <div class="steps" aria-label="Open your calculator">
+      <section class="step" id="pin-step" aria-labelledby="pin-instruction">
+        <h2 id="pin-instruction"><span class="step-number" aria-hidden="true">1</span><span class="known-copy">Click the puzzle piece, then the pin next to our icon.</span><span class="unknown-copy">If the icon is missing, click the puzzle piece and pin the calculator.</span></h2>
+        <div class="screenshot">
+          <svg viewBox="0 0 1720 1100" role="img" aria-labelledby="pin-image-title">
+            <title id="pin-image-title">The puzzle piece opens Chrome’s Extensions menu. The pin beside Speeds and Feeds Calculator keeps its icon on the toolbar.</title>
+            <defs>
+              <image id="pin-source" href="pin.png" width="1720" height="1100"/>
+              <clipPath id="puzzle-zoom"><circle cx="1494" cy="126" r="50"/></clipPath>
+              <clipPath id="pin-zoom"><circle cx="1356" cy="448" r="48"/></clipPath>
+              <filter id="menu-shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#182b42" flood-opacity=".2"/></filter>
+            </defs>
+            <use href="#pin-source"/>
+            <rect x="887" y="173" width="642" height="410" rx="8" fill="none" stroke="#b6c1cc" stroke-width="2" filter="url(#menu-shadow)"/>
+            <g clip-path="url(#puzzle-zoom)"><use href="#pin-source" transform="translate(-1942.2 -163.8) scale(2.3)"/></g>
+            <g clip-path="url(#pin-zoom)"><use href="#pin-source" transform="translate(-1762.8 -582.4) scale(2.3)"/></g>
+            <g class="annotation">
+              <circle cx="1494" cy="126" r="52"/>
+              <circle cx="1356" cy="448" r="49"/>
+              <path class="arrow-line" d="M1070 132 C1178 35 1322 38 1410 92"/>
+              <path class="arrow-head" d="M1387 54 Q1417 73 1431 108 Q1394 113 1361 103 L1405 89 Z"/>
+              <path class="arrow-line" d="M1631 698 C1572 589 1513 555 1432 489"/>
+              <path class="arrow-head" d="M1437 534 Q1411 504 1412 470 Q1447 473 1481 495 L1436 490 Z"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="step" id="open-step" aria-labelledby="open-instruction">
+        <h2 id="open-instruction"><span class="step-number" aria-hidden="true">2</span><span>Click the calculator icon in Chrome’s toolbar.</span></h2>
+        <div class="screenshot">
+          <svg viewBox="0 0 1720 1100" role="img" aria-labelledby="open-image-title">
+            <title id="open-image-title">The pinned calculator icon is in Chrome's top right toolbar, just to the left of the puzzle piece.</title>
+            <defs>
+              <image id="open-source" href="open.png" width="1720" height="1100"/>
+              <clipPath id="calculator-zoom"><circle cx="1422" cy="126" r="50"/></clipPath>
+            </defs>
+            <use href="#open-source"/>
+            <g clip-path="url(#calculator-zoom)"><use href="#open-source" transform="translate(-1848.6 -163.8) scale(2.3)"/></g>
+            <g class="annotation">
+              <circle cx="1422" cy="126" r="52"/>
+              <path class="arrow-line" d="M1003 359 C1065 221 1235 261 1344 174"/>
+              <path class="arrow-head" d="M1296 170 Q1330 150 1361 155 Q1359 186 1337 221 L1340 177 Z"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
