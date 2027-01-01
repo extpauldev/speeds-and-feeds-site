@@ -202,6 +202,7 @@
           type: "speeds-and-feeds:language:v1", ...(value && { choice: value })
         });
         if (request !== revision || !valid(answer?.choice) || !Object.hasOwn(languages, answer.automatic)) return;
+        if (choice === answer.choice && automatic === answer.automatic) return;
         automatic = answer.automatic;
         choice = answer.choice;
         paint();
@@ -215,6 +216,6 @@
     });
     paint();
     void sync();
-    window.addEventListener("focus", () => { void sync(); });
+    return () => { void sync(); };
   };
 })();

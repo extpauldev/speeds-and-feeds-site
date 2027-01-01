@@ -15,7 +15,7 @@
         location.pathname + location.search);
     } catch {}
   }
-  window.setupLanguage?.(id);
+  const refreshLanguage = window.setupLanguage?.(id);
   let timer, busy = false, paired = false, graceUntil = null;
   function schedule(delay) {
     clearTimeout(timer);
@@ -40,6 +40,8 @@
         root.dataset.pin = "unknown";
         return;
       }
+      // A second window can change the language without a focus transition.
+      if (paired) refreshLanguage?.();
       if (!paired) {
         paired = true;
         if (fragment) {
