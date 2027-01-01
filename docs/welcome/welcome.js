@@ -15,6 +15,7 @@
         location.pathname + location.search);
     } catch {}
   }
+  window.setupLanguage?.(id);
   let timer, busy = false, paired = false, graceUntil = null;
   function schedule(delay) {
     clearTimeout(timer);

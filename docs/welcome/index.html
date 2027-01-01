@@ -1,25 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Speeds and Feeds Calculator — Installed</title>
-  <link rel="stylesheet" href="welcome.css">
-  <script defer src="welcome.js"></script>
+  <link rel="stylesheet" href="welcome.css?v=2">
+  <script defer src="language.js?v=2"></script>
+  <script defer src="welcome.js?v=2"></script>
+  <script defer src="sizing.js?v=2"></script>
 </head>
 <body>
   <main class="welcome">
     <header class="intro">
+      <label class="language-control">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg>
+        <span id="language-code" aria-hidden="true">EN</span>
+        <select id="language" aria-label="Language"><option value="en" lang="en">English</option></select>
+      </label>
       <div class="app-mark">
         <img src="../icons/128.png" width="64" height="64" alt="">
         <span class="installed-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10 3.2 3.2L15 6.5"/></svg></span>
       </div>
-      <h1>Speeds &amp; Feeds Calculator <span>installed</span></h1>
+      <h1>Speeds &amp; Feeds Calculator <span id="status">installed</span></h1>
     </header>
 
     <div class="steps" aria-label="Open your calculator">
       <section class="step" id="pin-step" aria-labelledby="pin-instruction">
         <h2 id="pin-instruction"><span class="step-number" aria-hidden="true">1</span><span class="known-copy">Click the puzzle piece. Then click the little pin next to the calculator in the list:</span><span class="unknown-copy">If the icon is missing, click the puzzle piece. Then click the little pin next to the calculator in the list:</span></h2>
+        <p id="pin-hint">No pin? Click ⋮ next to the calculator and choose “Pin to toolbar”.</p>
         <div class="screenshot">
           <svg viewBox="0 0 1720 1100" role="img" aria-labelledby="pin-image-title">
             <title id="pin-image-title">The puzzle piece opens Chrome’s Extensions menu. The pin beside Speeds and Feeds Calculator keeps its icon on the toolbar.</title>
