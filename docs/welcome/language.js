@@ -84,6 +84,20 @@
       "openTitle": "L'icona fissata del calcolatore si trova nella barra in alto a destra di Chrome, subito a sinistra del pezzo di puzzle.",
       "hint": "Non vedi la puntina? Fai clic su ⋮ accanto al calcolatore e scegli “Fissa nella barra degli strumenti”."
     },
+    "ja": {
+      "name": "日本語",
+      "title": "切削速度計算をインストールしました",
+      "installed": "をインストールしました",
+      "steps": "計算ツールを開く",
+      "label": "言語",
+      "auto": "自動",
+      "pin": "パズルのアイコンをクリックし、一覧で計算ツールの横にあるピンをクリックします：",
+      "missing": "アイコンが見当たらない場合は、パズルのアイコンをクリックし、一覧で計算ツールの横にあるピンをクリックします：",
+      "open": "Chrome のツールバーで計算ツールのアイコンをクリックします：",
+      "pinTitle": "パズルのアイコンで Chrome の拡張機能メニューを開きます。計算ツールの横のピンをクリックすると、ツールバーにアイコンが固定されます。",
+      "openTitle": "固定したアイコンは Chrome 画面右上のツールバーにあります。パズルのアイコンのすぐ左です。",
+      "hint": "ピンがない場合は、計算ツールの横の ⋮ から「ツールバーに固定」を選びます。"
+    },
     "pt": {
       "name": "Português (Brasil)",
       "title": "Calculadora de velocidades e avanços — Instalada",
@@ -152,6 +166,8 @@
   };
   window.setupLanguage = id => {
     const selector = document.querySelector("#language");
+    const productName = document.querySelector("h1").firstChild;
+    const originalProductName = productName.textContent;
     let automatic = resolve(navigator.language || "en");
     let choice = "auto";
     let revision = 0;
@@ -180,6 +196,7 @@
       followBrowser.lang = locale(code);
       const put = (target, value) => { document.querySelector(target).textContent = value; };
       put("#language-code", code.slice(0, 2).toUpperCase());
+      productName.textContent = code === "ja" ? "切削速度計算" : originalProductName;
       put("#status", text.installed);
       document.querySelector(".steps").setAttribute("aria-label", text.steps);
       put(".known-copy", text.pin);
